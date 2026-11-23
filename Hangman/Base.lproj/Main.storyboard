@@ -30,23 +30,33 @@
                                     <constraint firstAttribute="height" constant="70" id="pmQ-b9-fVd"/>
                                 </constraints>
                             </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UPM-mm-CCc">
+                                <rect key="frame" x="16" y="491" width="358" height="319"/>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" id="AeP-ON-mVi"/>
+                            <constraint firstItem="UPM-mm-CCc" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="BPI-9x-tWP"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Dhc-WS-YHf"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" constant="8" symbolic="YES" id="M4I-ag-3yn"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="MQJ-bf-CGr"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="SdI-XW-rNj"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="WXY-Ac-tGz"/>
+                            <constraint firstItem="UPM-mm-CCc" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="bYK-DK-hoo"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="16" id="k91-o7-wee"/>
+                            <constraint firstItem="UPM-mm-CCc" firstAttribute="left" secondItem="LYH-tQ-Xrw" secondAttribute="right" constant="16" id="kyx-vC-pMT"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jld-n3-ELg" secondAttribute="trailing" constant="16" id="qnA-Vd-mNs"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="rib-hv-gdP"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="UPM-mm-CCc" secondAttribute="trailing" constant="16" id="z8C-AO-pkA"/>
+                            <constraint firstItem="UPM-mm-CCc" firstAttribute="top" secondItem="jld-n3-ELg" secondAttribute="bottom" constant="8" symbolic="YES" id="zOf-Ct-xSY"/>
                         </constraints>
                         <variation key="default">
                             <mask key="constraints">
                                 <exclude reference="AeP-ON-mVi"/>
+                                <exclude reference="kyx-vC-pMT"/>
                                 <exclude reference="MQJ-bf-CGr"/>
                                 <exclude reference="k91-o7-wee"/>
                             </mask>
@@ -55,6 +65,8 @@
                             <mask key="constraints">
                                 <exclude reference="WXY-Ac-tGz"/>
                                 <include reference="AeP-ON-mVi"/>
+                                <include reference="kyx-vC-pMT"/>
+                                <exclude reference="BPI-9x-tWP"/>
                                 <include reference="MQJ-bf-CGr"/>
                                 <exclude reference="SdI-XW-rNj"/>
                                 <exclude reference="M4I-ag-3yn"/>
@@ -64,6 +76,7 @@
                     </view>
                     <connections>
                         <outlet property="gallowsView" destination="LYH-tQ-Xrw" id="Eye-lH-m68"/>
+                        <outlet property="keyboardView" destination="UPM-mm-CCc" id="6m5-D2-bdg"/>
                         <outlet property="wordView" destination="jld-n3-ELg" id="3SM-xj-YEg"/>
                     </connections>
                 </viewController>

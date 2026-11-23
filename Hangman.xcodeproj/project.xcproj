@@ -30,6 +30,7 @@
         { "path": "ViewController.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "GallowsView.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "WordView.swift", "target-membership": [ "Hangman/compile-sources" ] },
+        { "path": "Grid.swift", "target-membership": [ "Hangman/compile-sources" ] },
         {
           "kind": "group",
           "path": "Supporting Files",
