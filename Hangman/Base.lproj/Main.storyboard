@@ -34,13 +34,33 @@
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" id="AeP-ON-mVi"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Dhc-WS-YHf"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" constant="8" symbolic="YES" id="M4I-ag-3yn"/>
+                            <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="MQJ-bf-CGr"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="SdI-XW-rNj"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="WXY-Ac-tGz"/>
+                            <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="16" id="k91-o7-wee"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jld-n3-ELg" secondAttribute="trailing" constant="16" id="qnA-Vd-mNs"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="rib-hv-gdP"/>
                         </constraints>
+                        <variation key="default">
+                            <mask key="constraints">
+                                <exclude reference="AeP-ON-mVi"/>
+                                <exclude reference="MQJ-bf-CGr"/>
+                                <exclude reference="k91-o7-wee"/>
+                            </mask>
+                        </variation>
+                        <variation key="heightClass=compact">
+                            <mask key="constraints">
+                                <exclude reference="WXY-Ac-tGz"/>
+                                <include reference="AeP-ON-mVi"/>
+                                <include reference="MQJ-bf-CGr"/>
+                                <exclude reference="SdI-XW-rNj"/>
+                                <exclude reference="M4I-ag-3yn"/>
+                                <include reference="k91-o7-wee"/>
+                            </mask>
+                        </variation>
                     </view>
                     <connections>
                         <outlet property="gallowsView" destination="LYH-tQ-Xrw" id="Eye-lH-m68"/>

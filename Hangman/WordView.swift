@@ -16,10 +16,17 @@ class WordView: UIView {
         }
     }
     
+    override var bounds: CGRect {
+        didSet {
+            updateLabels()
+        }
+    }
+    
     private var labels = [UILabel]()
     
     private func updateLabels() {
         labels.forEach { $0.removeFromSuperview() }
+        labels.removeAll()
         let letterWidth = bounds.width / CGFloat(word.count)
         let fontSize = min(letterWidth, 0.8 * bounds.height)
         for (index, letter) in word.enumerated() {
