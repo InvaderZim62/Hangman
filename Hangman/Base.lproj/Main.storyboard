@@ -18,9 +18,16 @@
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LYH-tQ-Xrw" customClass="GallowsView" customModule="Hangman" customModuleProvider="target">
                                 <rect key="frame" x="16" y="47" width="358" height="358"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="LYH-tQ-Xrw" secondAttribute="height" multiplier="1:1" id="5Fh-vn-oY1"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jld-n3-ELg" customClass="WordView" customModule="Hangman" customModuleProvider="target">
+                                <rect key="frame" x="16" y="413" width="358" height="70"/>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="70" id="pmQ-b9-fVd"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -28,12 +35,16 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Dhc-WS-YHf"/>
+                            <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" constant="8" symbolic="YES" id="M4I-ag-3yn"/>
+                            <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="SdI-XW-rNj"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="WXY-Ac-tGz"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jld-n3-ELg" secondAttribute="trailing" constant="16" id="qnA-Vd-mNs"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="rib-hv-gdP"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="gallowsView" destination="LYH-tQ-Xrw" id="Eye-lH-m68"/>
+                        <outlet property="wordView" destination="jld-n3-ELg" id="3SM-xj-YEg"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -44,6 +55,9 @@
     <resources>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray6Color">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
