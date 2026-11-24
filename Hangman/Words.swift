@@ -4,7 +4,7 @@
 //
 //  Created by Phil Stern on 8/26/26.
 //
-//  Obtained common words from:
+//  Obtained 2118 common words from:
 //  https://web.stanford.edu/class/cs193p/common.words
 //
 //  Added double-quotes around words and comma at end:

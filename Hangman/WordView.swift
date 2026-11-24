@@ -9,7 +9,7 @@ import UIKit
 
 class WordView: UIView {
     
-    var word = "" {
+    var word = [Character]() {
         didSet {
             updateLabels()
             setNeedsDisplay()

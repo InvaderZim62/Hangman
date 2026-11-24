@@ -8,11 +8,14 @@
 import UIKit
 
 struct Constants {
+    static let buttonUnusedColor = #colorLiteral(red: 0.8039215803, green: 0.8039215803, blue: 0.8039215803, alpha: 1)
+    static let buttonUsedColor = #colorLiteral(red: 0.501960814, green: 0.501960814, blue: 0.501960814, alpha: 1)
     static let spaceBetweenKeysFactor: CGFloat = 0.06  // percent key width
 }
 
 class ViewController: UIViewController {
     
+    var hangman = Hangman()
     var words = Words()
     var buttons = [UIButton]()
     var pastBound = CGRect.zero
@@ -36,16 +39,23 @@ class ViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        wordView.word = words.random(length: 6) ?? "ERROR"
+        hangman.setHiddenWord(to: words.random(length: 6) ?? "ERROR")
+        updateViewFromModel()
+    }
+    
+    private func updateViewFromModel() {
+        wordView.word = hangman.exposedWord
     }
 
     private func createKeyboardButtons() {
         for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
             let button = UIButton()
             button.setTitle(String(letter), for: .normal)
-//            button.setTitleColor(.black, for: .normal)
-            button.backgroundColor = .lightGray
-            button.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
+            button.titleLabel?.font = .systemFont(ofSize: 22)
+            button.setTitleColor(.black, for: .normal)
+            button.backgroundColor = Constants.buttonUnusedColor
+            button.addTarget(self, action: #selector(buttonTapped), for: .touchDown)
+            button.addTarget(self, action: #selector(buttonReleased), for: .touchUpInside)
             buttons.append(button)
             keyboardView.addSubview(button)
         }
@@ -67,6 +77,17 @@ class ViewController: UIViewController {
     }
     
     @objc private func buttonTapped(_ sender: UIButton) {
-        print("tapped: \(sender.titleLabel?.text ?? "")")
+        sender.backgroundColor = .tintColor
+    }
+    
+    @objc private func buttonReleased(_ sender: UIButton) {
+        // hold background color for short time, then fade to dark color
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            UIView.animate(withDuration: 0.1) {
+                sender.backgroundColor = Constants.buttonUsedColor
+            }
+        }
+        hangman.guessLetter(Character(sender.titleLabel!.text!))
+        updateViewFromModel()
     }
 }
