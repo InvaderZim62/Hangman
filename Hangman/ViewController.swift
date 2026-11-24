@@ -28,7 +28,7 @@ class ViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if view.bounds != pastBound {
-            layoutImageViews()
+            layoutKeyboard()
             pastBound = view.bounds
         }
     }
@@ -39,10 +39,8 @@ class ViewController: UIViewController {
         wordView.word = "HELLO"
     }
 
-    private func createKeyboardButtons() {  // imageViews created here and positioned in layoutSubviews
-        let letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        
-        for letter in letters {
+    private func createKeyboardButtons() {
+        for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
             let button = UIButton()
             button.setTitle(String(letter), for: .normal)
 //            button.setTitleColor(.black, for: .normal)
@@ -53,16 +51,16 @@ class ViewController: UIViewController {
         }
     }
 
-    private func layoutImageViews() {
+    private func layoutKeyboard() {
         var grid = Grid(layout: .aspectRatio(1), frame: keyboardView.bounds)
         grid.cellCount = buttons.count
         for row in 0..<grid.dimensions.rowCount {
             for col in 0..<grid.dimensions.columnCount {
                 let index = row * grid.dimensions.columnCount + col
                 if let gridFrame = grid[row, col] {
-                    let spaceBetweenCards = Constants.spaceBetweenKeysFactor * gridFrame.size.width
+                    let spaceBetweenKeys = Constants.spaceBetweenKeysFactor * gridFrame.size.width
                     let button = buttons[index]
-                    button.frame = gridFrame.insetBy(dx: spaceBetweenCards, dy: spaceBetweenCards)
+                    button.frame = gridFrame.insetBy(dx: spaceBetweenKeys, dy: spaceBetweenKeys)
                 }
             }
         }
