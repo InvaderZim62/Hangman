@@ -45,7 +45,7 @@ class ViewController: UIViewController {
     
     private func updateViewFromModel() {
         wordView.word = hangman.exposedWord
-        gallowsView.numberOfParts = hangman.numberOfGuesses
+        gallowsView.numberOfBodyParts = hangman.numberOfWrongGuesses
     }
 
     private func createKeyboardButtons() {
@@ -56,7 +56,6 @@ class ViewController: UIViewController {
             button.setTitleColor(.black, for: .normal)
             button.backgroundColor = Constants.buttonUnusedColor
             button.addTarget(self, action: #selector(buttonTapped), for: .touchDown)
-            button.addTarget(self, action: #selector(buttonReleased), for: .touchUpInside)
             buttons.append(button)
             keyboardView.addSubview(button)
         }
@@ -78,16 +77,7 @@ class ViewController: UIViewController {
     }
     
     @objc private func buttonTapped(_ sender: UIButton) {
-        sender.backgroundColor = .tintColor
-    }
-    
-    @objc private func buttonReleased(_ sender: UIButton) {
-        // hold background color for short time, then fade to dark color
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            UIView.animate(withDuration: 0.1) {
-                sender.backgroundColor = Constants.buttonUsedColor
-            }
-        }
+        sender.backgroundColor = Constants.buttonUsedColor
         hangman.guessLetter(Character(sender.titleLabel!.text!))
         updateViewFromModel()
     }

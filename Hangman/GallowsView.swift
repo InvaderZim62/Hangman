@@ -19,7 +19,7 @@ struct GallowsConst {
 
 class GallowsView: UIView {
     
-    var numberOfParts = 0 {  // 6 max
+    var numberOfBodyParts = 0 {  // 6 max
         didSet {
             setNeedsDisplay()
         }
@@ -31,12 +31,12 @@ class GallowsView: UIView {
     override func draw(_ rect: CGRect) {
         drawRope()
         drawGallows()
-        if numberOfParts > 0 { drawHead() }
-        if numberOfParts > 1 { drawBody() }
-        if numberOfParts > 2 { drawLeftArm() }
-        if numberOfParts > 3 { drawRightArm() }
-        if numberOfParts > 4 { drawLeftLeg() }
-        if numberOfParts > 5 { drawRightLeg() }
+        if numberOfBodyParts > 0 { drawHead() }
+        if numberOfBodyParts > 1 { drawBody() }
+        if numberOfBodyParts > 2 { drawLeftArm() }
+        if numberOfBodyParts > 3 { drawRightArm() }
+        if numberOfBodyParts > 4 { drawLeftLeg() }
+        if numberOfBodyParts > 5 { drawRightLeg() }
     }
     
     private func drawRope() {
