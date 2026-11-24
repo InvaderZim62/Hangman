@@ -31,6 +31,8 @@
         { "path": "GallowsView.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "WordView.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "Grid.swift", "target-membership": [ "Hangman/compile-sources" ] },
+        { "path": "Words.swift", "target-membership": [ "Hangman/compile-sources" ] },
+        { "path": "common_words.json", "target-membership": [ "Hangman/resources" ] },
         {
           "kind": "group",
           "path": "Supporting Files",

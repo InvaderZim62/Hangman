@@ -35,6 +35,15 @@ class GallowsView: UIView {
         if numberOfParts > 5 { drawRightLeg() }
     }
     
+    private func drawRope() {
+        let line = UIBezierPath()
+        line.move(to: CGPoint(x: headCenter.x, y: 0.03 * bounds.height))
+        line.addLine(to: CGPoint(x: headCenter.x, y: headCenter.y - headRadius))
+        UIColor.black.setStroke()
+        line.lineWidth = GallowsConst.ropeLineWidth
+        line.stroke()
+    }
+
     private func drawGallows() {
         let line = UIBezierPath()
         line.move(to: CGPoint(x: headCenter.x + GallowsConst.ropeLineWidth / 2, y: 0.03 * bounds.height))
@@ -44,15 +53,6 @@ class GallowsView: UIView {
         line.addLine(to: CGPoint(x: 0.6 * bounds.width, y: 0.97 * bounds.height))
         UIColor.black.setStroke()
         line.lineWidth = GallowsConst.gallowsLineWidth
-        line.stroke()
-    }
-    
-    private func drawRope() {
-        let line = UIBezierPath()
-        line.move(to: CGPoint(x: headCenter.x, y: 0.03 * bounds.height))
-        line.addLine(to: CGPoint(x: headCenter.x, y: headCenter.y - headRadius))
-        UIColor.brown.setStroke()
-        line.lineWidth = GallowsConst.ropeLineWidth
         line.stroke()
     }
     

@@ -13,6 +13,7 @@ struct Constants {
 
 class ViewController: UIViewController {
     
+    var words = Words()
     var buttons = [UIButton]()
     var pastBound = CGRect.zero
         
@@ -35,8 +36,7 @@ class ViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        
-        wordView.word = "HELLO"
+        wordView.word = words.random(length: 6) ?? "ERROR"
     }
 
     private func createKeyboardButtons() {
