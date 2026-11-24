@@ -45,6 +45,7 @@ class ViewController: UIViewController {
     
     private func updateViewFromModel() {
         wordView.word = hangman.exposedWord
+        gallowsView.numberOfParts = hangman.numberOfGuesses
     }
 
     private func createKeyboardButtons() {

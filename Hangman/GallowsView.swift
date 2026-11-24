@@ -19,7 +19,11 @@ struct GallowsConst {
 
 class GallowsView: UIView {
     
-    var numberOfParts = 6  // 6 max
+    var numberOfParts = 0 {  // 6 max
+        didSet {
+            setNeedsDisplay()
+        }
+    }
     
     lazy var headCenter = CGPoint(x: bounds.midX + 20, y: 0.25 * bounds.height)
     lazy var headRadius: CGFloat = GallowsConst.headRadiusFactor * bounds.width

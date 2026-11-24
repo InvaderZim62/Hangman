@@ -24,8 +24,10 @@ struct Hangman {
     
     mutating func guessLetter(_ letter: Character) {
         let matchingIndices = hiddenWord.allIndices(of: letter)
-        matchingIndices.forEach {
-            exposedWord[$0] = letter
+        if matchingIndices.isEmpty {
+            numberOfGuesses += 1
+        } else {
+            matchingIndices.forEach { exposedWord[$0] = letter }
         }
     }
 }
