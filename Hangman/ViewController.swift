@@ -43,6 +43,8 @@ class ViewController: UIViewController {
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var playAgainButton: UIButton!
     
+    // MARK: -
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         playAgainButton.isHidden = true
@@ -65,6 +67,7 @@ class ViewController: UIViewController {
     }
     
     private func updateViewFromModel() {
+        gameStatus = hangman.gameStatus
         wordView.word = hangman.exposedWord
         gallowsView.numberOfBodyParts = hangman.numberOfWrongGuesses
     }
@@ -101,7 +104,7 @@ class ViewController: UIViewController {
         guard gameStatus == .inProgress else { return }
         sender.backgroundColor = Constant.buttonUsedColor
         sender.isEnabled = false
-        gameStatus = hangman.guessLetter(Character(sender.titleLabel!.text!))
+        hangman.guessLetter(Character(sender.titleLabel!.text!))
         updateViewFromModel()
     }
     

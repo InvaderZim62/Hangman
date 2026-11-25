@@ -17,6 +17,7 @@ struct Hangman {
     
     var exposedWord = [Character]()
     var numberOfWrongGuesses = 0
+    var gameStatus = GameStatus.inProgress
 
     private var words = Words()
     private var hiddenWord = [Character]() {
@@ -33,23 +34,24 @@ struct Hangman {
         hiddenWord.removeAll()
         exposedWord.removeAll()
         numberOfWrongGuesses = 0
+        gameStatus = .inProgress
         setHiddenWord(to: words.random(length: Constant.numberOfLetters) ?? "ERROR")
     }
     
-    mutating func guessLetter(_ letter: Character) -> GameStatus {
+    mutating func guessLetter(_ letter: Character) {
         let matchingIndices = hiddenWord.allIndices(of: letter)
         if matchingIndices.isEmpty {
             numberOfWrongGuesses += 1
             if numberOfWrongGuesses >= Constant.maxNumberOfBodyParts {
-                return .lost
+                gameStatus = .lost
+                exposedWord = hiddenWord  // show answer
             }
         } else {
             matchingIndices.forEach { exposedWord[$0] = letter }
             if isGameWon {
-                return .won
+                gameStatus = .won
             }
         }
-        return .inProgress
     }
     
     private mutating func setHiddenWord(to word: String) {
