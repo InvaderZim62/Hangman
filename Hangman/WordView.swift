@@ -11,6 +11,9 @@ class WordView: UIView {
     
     var word = [Character]() {
         didSet {
+            if word.count != oldValue.count {
+                createLabels()
+            }
             updateLabels()
             setNeedsDisplay()
         }
@@ -18,29 +21,41 @@ class WordView: UIView {
     
     override var bounds: CGRect {
         didSet {
-            updateLabels()
+            if bounds != oldValue {
+                updateLabels()
+                setNeedsDisplay()
+            }
         }
     }
     
     private var labels = [UILabel]()
     
-    private func updateLabels() {
+    // create one label for each letter (or space)
+    private func createLabels() {
         labels.forEach { $0.removeFromSuperview() }
         labels.removeAll()
-        let letterWidth = bounds.width / CGFloat(word.count)
-        let fontSize = min(letterWidth, 0.8 * bounds.height)
-        for (index, letter) in word.enumerated() {
+        for _ in 0..<word.count {
             let label = UILabel()
-            label.text = String(letter)
-            label.textAlignment = .center
-            label.font = UIFont.systemFont(ofSize: fontSize)
-            label.sizeToFit()
-            label.center = CGPoint(x: (CGFloat(index) + 0.5) * letterWidth, y: bounds.midY)
             labels.append(label)
             addSubview(label)
         }
     }
     
+    // put word letters (or spaces) into labels, and set their positions
+    private func updateLabels() {
+        let letterWidth = bounds.width / CGFloat(word.count)
+        let fontSize = min(letterWidth, 0.8 * bounds.height)
+        for (index, label) in labels.enumerated() {
+            let letter = word[index]
+            label.text = String(letter)
+            label.textAlignment = .center
+            label.font = UIFont.systemFont(ofSize: fontSize)
+            label.sizeToFit()
+            label.center = CGPoint(x: (CGFloat(index) + 0.5) * letterWidth, y: bounds.midY)
+        }
+    }
+    
+    // draw an underline for each label
     override func draw(_ rect: CGRect) {
         let lineLength: CGFloat = min(0.65 * bounds.width / CGFloat(labels.count), 50)
         let lineWidth = 5 - 0.25 * CGFloat(labels.count)
