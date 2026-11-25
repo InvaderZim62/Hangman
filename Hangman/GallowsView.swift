@@ -8,9 +8,9 @@
 import UIKit
 
 struct GallowsConst {
-    static let bodyLineWidth: CGFloat = 3
-    static let ropeLineWidth: CGFloat = 5
-    static let gallowsLineWidth: CGFloat = 7
+    static let bodyLineWidth: CGFloat = 6
+    static let ropeLineWidth: CGFloat = 8
+    static let gallowsLineWidth: CGFloat = 12
     static let headRadiusFactor: CGFloat = 0.06  // percent bounds.width
     static let bodyLengthFactor: CGFloat = 0.2  // percent bounds.height
     static let armLengthFactor: CGFloat = 0.15  // percent bounds.height

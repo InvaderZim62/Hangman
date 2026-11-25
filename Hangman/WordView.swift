@@ -66,7 +66,7 @@ class WordView: UIView {
     // draw an underline for each label
     override func draw(_ rect: CGRect) {
         let lineLength: CGFloat = min(0.65 * bounds.width / CGFloat(labels.count), 50)
-        let lineWidth = 5 - 0.25 * CGFloat(labels.count)
+        let lineWidth = 6 - 0.25 * CGFloat(labels.count)
         for label in labels {
             let lineLeft = CGPoint(x: label.frame.midX - lineLength / 2, y: label.frame.maxY - lineWidth / 2)
             let lineRight = CGPoint(x: label.frame.midX + lineLength / 2, y: label.frame.maxY - lineWidth / 2)
