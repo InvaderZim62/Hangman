@@ -53,6 +53,14 @@
                                     <action selector="playAgainSelected:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Wag-MJ-YAc"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="E7K-4t-ArQ">
+                                <rect key="frame" x="323" y="770" width="51" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="gearshape" catalog="system"/>
+                                <connections>
+                                    <segue destination="x85-w2-Yhn" kind="presentation" identifier="Show Settings" modalPresentationStyle="overCurrentContext" id="vpN-vs-Q2o"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -61,6 +69,7 @@
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" id="AeP-ON-mVi"/>
                             <constraint firstItem="UPM-mm-CCc" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="BPI-9x-tWP"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Dhc-WS-YHf"/>
+                            <constraint firstItem="E7K-4t-ArQ" firstAttribute="trailing" secondItem="UPM-mm-CCc" secondAttribute="trailing" id="FL8-N3-51s"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" constant="8" symbolic="YES" id="M4I-ag-3yn"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="MQJ-bf-CGr"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="SdI-XW-rNj"/>
@@ -71,6 +80,8 @@
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jld-n3-ELg" secondAttribute="trailing" constant="16" id="qnA-Vd-mNs"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="12" id="rib-hv-gdP"/>
                             <constraint firstItem="WMd-Qd-5nB" firstAttribute="top" secondItem="UPM-mm-CCc" secondAttribute="bottom" constant="8" symbolic="YES" id="vy6-pc-3FP"/>
+                            <constraint firstItem="E7K-4t-ArQ" firstAttribute="centerY" secondItem="WMd-Qd-5nB" secondAttribute="centerY" id="wRR-eQ-9yZ"/>
+                            <constraint firstItem="E7K-4t-ArQ" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="WMd-Qd-5nB" secondAttribute="trailing" constant="8" symbolic="YES" id="y1X-CZ-zY4"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="UPM-mm-CCc" secondAttribute="trailing" constant="16" id="z8C-AO-pkA"/>
                             <constraint firstItem="UPM-mm-CCc" firstAttribute="top" secondItem="jld-n3-ELg" secondAttribute="bottom" constant="10" id="zOf-Ct-xSY"/>
                         </constraints>
@@ -107,10 +118,118 @@
             </objects>
             <point key="canvasLocation" x="138.46153846153845" y="130.80568720379145"/>
         </scene>
+        <!--Settings View Controller-->
+        <scene sceneID="XwP-ZF-VG4">
+            <objects>
+                <viewController id="x85-w2-Yhn" customClass="SettingsViewController" customModule="Hangman" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" opaque="NO" contentMode="scaleToFill" id="ftE-mx-pme">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IVf-nN-cb2">
+                                <rect key="frame" x="16" y="650" width="358" height="160"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="bottom" spacing="13" translatesAutoresizingMaskIntoConstraints="NO" id="HJR-KM-zIo">
+                                        <rect key="frame" x="21.333333333333343" y="32.666666666666629" width="315.33333333333326" height="75"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="11" translatesAutoresizingMaskIntoConstraints="NO" id="YeL-Ep-NSI">
+                                                <rect key="frame" x="85.000000000000014" y="0.0" width="230.33333333333337" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Word size:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oFo-wE-90y">
+                                                        <rect key="frame" x="0.0" y="0.0" width="91.333333333333329" height="31"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="3" translatesAutoresizingMaskIntoConstraints="NO" id="pDS-ZN-sqm">
+                                                        <rect key="frame" x="102.33333333333331" y="0.0" width="128" height="32"/>
+                                                        <segments>
+                                                            <segment title="3"/>
+                                                            <segment title="4"/>
+                                                            <segment title="5"/>
+                                                            <segment title="6"/>
+                                                        </segments>
+                                                        <connections>
+                                                            <action selector="wordSizeSelected:" destination="x85-w2-Yhn" eventType="valueChanged" id="0MS-ST-lKI"/>
+                                                        </connections>
+                                                    </segmentedControl>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="11" translatesAutoresizingMaskIntoConstraints="NO" id="IAd-VQ-BqL">
+                                                <rect key="frame" x="0.0" y="44" width="315.33333333333331" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Number of guesses:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xTh-V7-E9r">
+                                                        <rect key="frame" x="0.0" y="0.0" width="176.33333333333334" height="31"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="0bH-np-k8A">
+                                                        <rect key="frame" x="187.33333333333331" y="0.0" width="128" height="32"/>
+                                                        <segments>
+                                                            <segment title="6"/>
+                                                            <segment title="7"/>
+                                                            <segment title="8"/>
+                                                            <segment title="9"/>
+                                                        </segments>
+                                                        <connections>
+                                                            <action selector="numberOfGuessesSelected:" destination="x85-w2-Yhn" eventType="valueChanged" id="grv-o4-je6"/>
+                                                        </connections>
+                                                    </segmentedControl>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jdu-a0-NrM">
+                                        <rect key="frame" x="155.66666666666666" y="116" width="47" height="36"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Done"/>
+                                        <connections>
+                                            <action selector="doneSelected:" destination="x85-w2-Yhn" eventType="touchUpInside" id="lz9-0y-mqd"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray2Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="Jdu-a0-NrM" secondAttribute="bottom" constant="8" id="Ian-VP-xxK"/>
+                                    <constraint firstItem="HJR-KM-zIo" firstAttribute="centerY" secondItem="IVf-nN-cb2" secondAttribute="centerY" constant="-10" id="TAo-2t-zPt"/>
+                                    <constraint firstItem="Jdu-a0-NrM" firstAttribute="centerX" secondItem="IVf-nN-cb2" secondAttribute="centerX" id="YCD-HH-3DK"/>
+                                    <constraint firstAttribute="height" constant="160" id="YkU-Fw-SRT"/>
+                                    <constraint firstItem="HJR-KM-zIo" firstAttribute="centerX" secondItem="IVf-nN-cb2" secondAttribute="centerX" id="Yx3-fG-fdT"/>
+                                    <constraint firstAttribute="width" constant="358" id="syS-HD-ifn"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="10"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="YUs-gf-8e4"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="IVf-nN-cb2" firstAttribute="centerX" secondItem="ftE-mx-pme" secondAttribute="centerX" id="4AS-Ze-Paj"/>
+                            <constraint firstItem="YUs-gf-8e4" firstAttribute="bottom" secondItem="IVf-nN-cb2" secondAttribute="bottom" id="6gz-Qq-12s"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="numberOfGuessesControl" destination="0bH-np-k8A" id="zAn-uH-gll"/>
+                        <outlet property="wordSizeControl" destination="pDS-ZN-sqm" id="fCj-jC-B6c"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nj0-Ib-lZv" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="890.76923076923072" y="130.80568720379145"/>
+        </scene>
     </scenes>
     <resources>
+        <image name="gearshape" catalog="system" width="128" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray2Color">
+            <color red="0.68235294117647061" green="0.68235294117647061" blue="0.69803921568627447" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

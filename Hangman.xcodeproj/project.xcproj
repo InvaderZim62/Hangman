@@ -28,6 +28,7 @@
           ],
         },
         { "path": "ViewController.swift", "target-membership": [ "Hangman/compile-sources" ] },
+        { "path": "SettingsViewController.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "Hangman.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "GallowsView.swift", "target-membership": [ "Hangman/compile-sources" ] },
         { "path": "WordView.swift", "target-membership": [ "Hangman/compile-sources" ] },

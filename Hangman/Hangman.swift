@@ -21,7 +21,11 @@ struct Hangman {
     var numberOfWrongGuesses = 0
     var gameStatus = GameStatus.inProgress
     var missedLetterIndexes = [Int]()
-    
+
+    // settings
+    var numberOfLetters = 6  // ViewController calls reset, if settings change
+    var maxNumberOfBodyParts = 6
+
     private var words = Words()  // read in all words during init
     private var hiddenWord = [Character]() {
         didSet {
@@ -37,7 +41,7 @@ struct Hangman {
         let matchingIndices = hiddenWord.allIndices(of: letter)
         if matchingIndices.isEmpty {
             numberOfWrongGuesses += 1
-            if numberOfWrongGuesses >= Constant.maxNumberOfBodyParts {
+            if numberOfWrongGuesses >= maxNumberOfBodyParts {
                 gameStatus = .lost
                 missedLetterIndexes = exposedWord.allIndices(of: " ")
                 exposedWord = hiddenWord  // show answer
@@ -56,7 +60,7 @@ struct Hangman {
         missedLetterIndexes.removeAll()
         numberOfWrongGuesses = 0
         gameStatus = .inProgress
-        setHiddenWord(to: words.random(length: Constant.numberOfLetters) ?? "ERROR")
+        setHiddenWord(to: words.random(length: numberOfLetters) ?? "ERROR")
     }
 
     private mutating func setHiddenWord(to word: String) {

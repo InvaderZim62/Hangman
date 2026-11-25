@@ -4,14 +4,25 @@
 //
 //  Created by Phil Stern on 11/22/26.
 //
+//  Notes:
+//    SettingsViewController is a full view controller added in the Storyboard, but only a
+//    small view is shown on screen.  It slides up from the bottom when the cog is tapped.
+//
+//    To make the SettingsViewController clear: (from: https://stackoverflow.com/a/33106533)
+//    - Storyboard Segue
+//      - Kind: Present Modally
+//      - Presentation: Over Current Context
+//    - Settings View Controller (in Storyboard)
+//      - View
+//        - Background: Clear Color
+//        - Drawing: uncheck Opaque
+//
 
 import UIKit
 
 struct Constant {
     static let buttonUnusedColor = #colorLiteral(red: 0.8039215803, green: 0.8039215803, blue: 0.8039215803, alpha: 1)
     static let buttonUsedColor = #colorLiteral(red: 0.501960814, green: 0.501960814, blue: 0.501960814, alpha: 1)
-    static let numberOfLetters = 6
-    static let maxNumberOfBodyParts = 9
     static let spaceBetweenKeysFactor: CGFloat = 0.06  // percent key width
 }
 
@@ -70,6 +81,7 @@ class ViewController: UIViewController {
         wordView.characters = hangman.exposedWord
         wordView.missedLetterIndexes = hangman.missedLetterIndexes
         gallowsView.numberOfBodyParts = hangman.numberOfWrongGuesses
+        gallowsView.maxNumberOfBodyParts = hangman.maxNumberOfBodyParts
     }
 
     private func createKeyboardButtons() {
@@ -109,9 +121,30 @@ class ViewController: UIViewController {
     }
     
     @IBAction func playAgainSelected(_ sender: UIButton) {
+        reset()
+    }
+    
+    private func reset() {
         hangman.reset()
         buttons.forEach { $0.backgroundColor = Constant.buttonUnusedColor }
         buttons.forEach { $0.isEnabled = true }
         updateViewFromModel()
+    }
+
+    // MARK: - Segue
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "Show Settings" {
+            if let svc = segue.destination as? SettingsViewController {
+                svc.wordSize = hangman.numberOfLetters
+                svc.numberOfGuesses = hangman.maxNumberOfBodyParts
+                // provide callback for settings change
+                svc.updateSettings = { [weak self] in
+                    self?.hangman.numberOfLetters = svc.wordSize
+                    self?.hangman.maxNumberOfBodyParts = svc.numberOfGuesses
+                    self?.reset()
+                }
+            }
+        }
     }
 }
