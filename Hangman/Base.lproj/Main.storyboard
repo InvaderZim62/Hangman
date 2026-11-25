@@ -20,7 +20,7 @@
                                 <rect key="frame" x="16" y="59" width="358" height="358"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You got it!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-ue-NcW">
-                                        <rect key="frame" x="109" y="285" width="180" height="48"/>
+                                        <rect key="frame" x="109" y="280" width="180" height="48"/>
                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="40"/>
                                         <color key="textColor" red="0.016804177310000001" green="0.19835099580000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
@@ -30,7 +30,7 @@
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="LYH-tQ-Xrw" secondAttribute="height" multiplier="1:1" id="5Fh-vn-oY1"/>
                                     <constraint firstItem="ohr-ue-NcW" firstAttribute="centerX" secondItem="LYH-tQ-Xrw" secondAttribute="centerX" constant="20" id="KSw-HL-Teo"/>
-                                    <constraint firstAttribute="bottom" secondItem="ohr-ue-NcW" secondAttribute="bottom" constant="25" id="vQw-5q-iaj"/>
+                                    <constraint firstAttribute="bottom" secondItem="ohr-ue-NcW" secondAttribute="bottom" constant="30" id="vQw-5q-iaj"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jld-n3-ELg" customClass="WordView" customModule="Hangman" customModuleProvider="target">
