@@ -4,12 +4,17 @@
 //
 //  Created by Phil Stern on 11/22/26.
 //
+// To do...
+// - don't allow same button to be pressed twice (set isEnabled = true/false)
+//
 
 import UIKit
 
-struct Constants {
+struct Constant {
     static let buttonUnusedColor = #colorLiteral(red: 0.8039215803, green: 0.8039215803, blue: 0.8039215803, alpha: 1)
     static let buttonUsedColor = #colorLiteral(red: 0.501960814, green: 0.501960814, blue: 0.501960814, alpha: 1)
+    static let numberOfLetters = 6
+    static let maxNumberOfBodyParts = 6
     static let spaceBetweenKeysFactor: CGFloat = 0.06  // percent key width
 }
 
@@ -19,13 +24,31 @@ class ViewController: UIViewController {
     var words = Words()
     var buttons = [UIButton]()
     var pastBound = CGRect.zero
+    
+    var gameStatus = GameStatus.inProgress {
+        didSet {
+            switch gameStatus {
+            case .won:
+                messageLabel.text = "You won!"
+                playAgainButton.isHidden = false
+            case .lost:
+                messageLabel.text = "You lost!"
+                playAgainButton.isHidden = false
+            default:  // inProgress
+                messageLabel.text = ""
+            }
+        }
+    }
         
     @IBOutlet weak var gallowsView: GallowsView!
     @IBOutlet weak var wordView: WordView!
     @IBOutlet weak var keyboardView: UIView!
+    @IBOutlet weak var messageLabel: UILabel!
+    @IBOutlet weak var playAgainButton: UIButton!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        playAgainButton.isHidden = true
         createKeyboardButtons()
     }
     
@@ -39,7 +62,8 @@ class ViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        hangman.setHiddenWord(to: words.random(length: 6) ?? "ERROR")
+        hangman.reset()
+        messageLabel.text = ""
         updateViewFromModel()
     }
     
@@ -54,7 +78,7 @@ class ViewController: UIViewController {
             button.setTitle(String(letter), for: .normal)
             button.titleLabel?.font = .systemFont(ofSize: 22)
             button.setTitleColor(.black, for: .normal)
-            button.backgroundColor = Constants.buttonUnusedColor
+            button.backgroundColor = Constant.buttonUnusedColor
             button.addTarget(self, action: #selector(buttonTapped), for: .touchDown)
             buttons.append(button)
             keyboardView.addSubview(button)
@@ -68,7 +92,7 @@ class ViewController: UIViewController {
             for col in 0..<grid.dimensions.columnCount {
                 let index = row * grid.dimensions.columnCount + col
                 if let gridFrame = grid[row, col] {
-                    let spaceBetweenKeys = Constants.spaceBetweenKeysFactor * gridFrame.size.width
+                    let spaceBetweenKeys = Constant.spaceBetweenKeysFactor * gridFrame.size.width
                     let button = buttons[index]
                     button.frame = gridFrame.insetBy(dx: spaceBetweenKeys, dy: spaceBetweenKeys)
                 }
@@ -77,8 +101,17 @@ class ViewController: UIViewController {
     }
     
     @objc private func buttonTapped(_ sender: UIButton) {
-        sender.backgroundColor = Constants.buttonUsedColor
-        hangman.guessLetter(Character(sender.titleLabel!.text!))
+        guard gameStatus == .inProgress else { return }
+        sender.backgroundColor = Constant.buttonUsedColor
+        gameStatus = hangman.guessLetter(Character(sender.titleLabel!.text!))
+        updateViewFromModel()
+    }
+    
+    @IBAction func playAgainSelected(_ sender: UIButton) {
+        hangman.reset()
+        buttons.forEach { $0.backgroundColor = Constant.buttonUnusedColor }
+        gameStatus = .inProgress
+        playAgainButton.isHidden = true
         updateViewFromModel()
     }
 }

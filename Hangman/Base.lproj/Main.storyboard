@@ -18,9 +18,19 @@
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LYH-tQ-Xrw" customClass="GallowsView" customModule="Hangman" customModuleProvider="target">
                                 <rect key="frame" x="16" y="47" width="358" height="358"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You won!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-ue-NcW">
+                                        <rect key="frame" x="117.00000000000001" y="285" width="164.33333333333337" height="48"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="40"/>
+                                        <color key="textColor" red="0.016804177310000001" green="0.19835099580000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
                                 <color key="backgroundColor" systemColor="systemGray6Color"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="LYH-tQ-Xrw" secondAttribute="height" multiplier="1:1" id="5Fh-vn-oY1"/>
+                                    <constraint firstItem="ohr-ue-NcW" firstAttribute="centerX" secondItem="LYH-tQ-Xrw" secondAttribute="centerX" constant="20" id="KSw-HL-Teo"/>
+                                    <constraint firstAttribute="bottom" secondItem="ohr-ue-NcW" secondAttribute="bottom" constant="25" id="vQw-5q-iaj"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jld-n3-ELg" customClass="WordView" customModule="Hangman" customModuleProvider="target">
@@ -31,13 +41,23 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UPM-mm-CCc">
-                                <rect key="frame" x="16" y="491" width="358" height="319"/>
+                                <rect key="frame" x="16" y="491" width="358" height="269"/>
                                 <color key="backgroundColor" systemColor="systemGray6Color"/>
                             </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WMd-Qd-5nB">
+                                <rect key="frame" x="145" y="768" width="100" height="39"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" title="Play Again"/>
+                                <connections>
+                                    <action selector="playAgainSelected:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Wag-MJ-YAc"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="WMd-Qd-5nB" firstAttribute="centerX" secondItem="UPM-mm-CCc" secondAttribute="centerX" id="3dw-zL-Esf"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="LYH-tQ-Xrw" secondAttribute="bottom" id="AeP-ON-mVi"/>
                             <constraint firstItem="UPM-mm-CCc" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="BPI-9x-tWP"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Dhc-WS-YHf"/>
@@ -45,38 +65,41 @@
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="MQJ-bf-CGr"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="SdI-XW-rNj"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LYH-tQ-Xrw" secondAttribute="trailing" constant="16" id="WXY-Ac-tGz"/>
-                            <constraint firstItem="UPM-mm-CCc" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="bYK-DK-hoo"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="UPM-mm-CCc" secondAttribute="bottom" constant="50" id="bYK-DK-hoo"/>
                             <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="16" id="k91-o7-wee"/>
                             <constraint firstItem="UPM-mm-CCc" firstAttribute="left" secondItem="LYH-tQ-Xrw" secondAttribute="right" constant="16" id="kyx-vC-pMT"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jld-n3-ELg" secondAttribute="trailing" constant="16" id="qnA-Vd-mNs"/>
                             <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="rib-hv-gdP"/>
+                            <constraint firstItem="WMd-Qd-5nB" firstAttribute="top" secondItem="UPM-mm-CCc" secondAttribute="bottom" constant="8" symbolic="YES" id="vy6-pc-3FP"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="UPM-mm-CCc" secondAttribute="trailing" constant="16" id="z8C-AO-pkA"/>
                             <constraint firstItem="UPM-mm-CCc" firstAttribute="top" secondItem="jld-n3-ELg" secondAttribute="bottom" constant="8" symbolic="YES" id="zOf-Ct-xSY"/>
                         </constraints>
                         <variation key="default">
                             <mask key="constraints">
                                 <exclude reference="AeP-ON-mVi"/>
-                                <exclude reference="kyx-vC-pMT"/>
                                 <exclude reference="MQJ-bf-CGr"/>
                                 <exclude reference="k91-o7-wee"/>
+                                <exclude reference="kyx-vC-pMT"/>
                             </mask>
                         </variation>
                         <variation key="heightClass=compact">
                             <mask key="constraints">
                                 <exclude reference="WXY-Ac-tGz"/>
                                 <include reference="AeP-ON-mVi"/>
-                                <include reference="kyx-vC-pMT"/>
-                                <exclude reference="BPI-9x-tWP"/>
                                 <include reference="MQJ-bf-CGr"/>
                                 <exclude reference="SdI-XW-rNj"/>
                                 <exclude reference="M4I-ag-3yn"/>
                                 <include reference="k91-o7-wee"/>
+                                <include reference="kyx-vC-pMT"/>
+                                <exclude reference="BPI-9x-tWP"/>
                             </mask>
                         </variation>
                     </view>
                     <connections>
                         <outlet property="gallowsView" destination="LYH-tQ-Xrw" id="Eye-lH-m68"/>
                         <outlet property="keyboardView" destination="UPM-mm-CCc" id="6m5-D2-bdg"/>
+                        <outlet property="messageLabel" destination="ohr-ue-NcW" id="TLf-Ez-eaz"/>
+                        <outlet property="playAgainButton" destination="WMd-Qd-5nB" id="97M-bK-KeR"/>
                         <outlet property="wordView" destination="jld-n3-ELg" id="3SM-xj-YEg"/>
                     </connections>
                 </viewController>
