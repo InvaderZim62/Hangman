@@ -4,9 +4,6 @@
 //
 //  Created by Phil Stern on 11/22/26.
 //
-// To do...
-// - don't allow same button to be pressed twice (set isEnabled = true/false)
-//
 
 import UIKit
 
@@ -49,7 +46,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         playAgainButton.isHidden = true
-        createKeyboardButtons()
+        createButtons()
     }
     
     override func viewDidLayoutSubviews() {
@@ -72,7 +69,7 @@ class ViewController: UIViewController {
         gallowsView.numberOfBodyParts = hangman.numberOfWrongGuesses
     }
 
-    private func createKeyboardButtons() {
+    private func createButtons() {
         for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
             let button = UIButton()
             button.setTitle(String(letter), for: .normal)
@@ -103,6 +100,7 @@ class ViewController: UIViewController {
     @objc private func buttonTapped(_ sender: UIButton) {
         guard gameStatus == .inProgress else { return }
         sender.backgroundColor = Constant.buttonUsedColor
+        sender.isEnabled = false
         gameStatus = hangman.guessLetter(Character(sender.titleLabel!.text!))
         updateViewFromModel()
     }
@@ -110,6 +108,7 @@ class ViewController: UIViewController {
     @IBAction func playAgainSelected(_ sender: UIButton) {
         hangman.reset()
         buttons.forEach { $0.backgroundColor = Constant.buttonUnusedColor }
+        buttons.forEach { $0.isEnabled = true }
         gameStatus = .inProgress
         playAgainButton.isHidden = true
         updateViewFromModel()
