@@ -11,7 +11,7 @@ struct Constant {
     static let buttonUnusedColor = #colorLiteral(red: 0.8039215803, green: 0.8039215803, blue: 0.8039215803, alpha: 1)
     static let buttonUsedColor = #colorLiteral(red: 0.501960814, green: 0.501960814, blue: 0.501960814, alpha: 1)
     static let numberOfLetters = 6
-    static let maxNumberOfBodyParts = 6
+    static let maxNumberOfBodyParts = 9
     static let spaceBetweenKeysFactor: CGFloat = 0.06  // percent key width
 }
 

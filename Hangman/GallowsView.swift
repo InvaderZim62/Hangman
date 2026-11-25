@@ -9,6 +9,7 @@ import UIKit
 
 struct GallowsConst {
     static let bodyLineWidth: CGFloat = 6
+    static let faceLineWidth: CGFloat = 3
     static let ropeLineWidth: CGFloat = 8
     static let gallowsLineWidth: CGFloat = 12
     static let headRadiusFactor: CGFloat = 0.06  // percent bounds.width
@@ -19,7 +20,7 @@ struct GallowsConst {
 
 class GallowsView: UIView {
     
-    var numberOfBodyParts = 0 {  // 6 max
+    var numberOfBodyParts = 0 {  // 9 max
         didSet {
             setNeedsDisplay()
         }
@@ -27,6 +28,9 @@ class GallowsView: UIView {
     
     lazy var headCenter = CGPoint(x: bounds.midX + 20, y: 0.25 * bounds.height)
     lazy var headRadius: CGFloat = GallowsConst.headRadiusFactor * bounds.width
+    lazy var bodyLength: CGFloat = GallowsConst.bodyLengthFactor * bounds.height
+    lazy var armLength: CGFloat = GallowsConst.armLengthFactor * bounds.height
+    lazy var legLength: CGFloat = GallowsConst.legLengthFactor * bounds.height
     
     override func draw(_ rect: CGRect) {
         drawRope()
@@ -37,6 +41,9 @@ class GallowsView: UIView {
         if numberOfBodyParts > 3 { drawRightArm() }
         if numberOfBodyParts > 4 { drawLeftLeg() }
         if numberOfBodyParts > 5 { drawRightLeg() }
+        if numberOfBodyParts > 6 { drawLeftEye() }
+        if numberOfBodyParts > 7 { drawRightEye() }
+        if numberOfBodyParts > 8 { drawMouth() }
     }
     
     private func drawRope() {
@@ -69,8 +76,10 @@ class GallowsView: UIView {
     
     private func drawBody() {
         let line = UIBezierPath()
-        line.move(to: CGPoint(x: headCenter.x, y: headCenter.y + headRadius))
-        line.addLine(to: CGPoint(x: headCenter.x, y: headCenter.y + headRadius + GallowsConst.bodyLengthFactor * bounds.height))
+        line.move(to: CGPoint(x: headCenter.x,
+                              y: headCenter.y + headRadius))
+        line.addLine(to: CGPoint(x: headCenter.x,
+                                 y: headCenter.y + headRadius + bodyLength))
         UIColor.black.setStroke()
         line.lineWidth = GallowsConst.bodyLineWidth
         line.stroke()
@@ -79,9 +88,9 @@ class GallowsView: UIView {
     private func drawLeftArm() {
         let line = UIBezierPath()
         line.move(to: CGPoint(x: headCenter.x,
-                              y: headCenter.y + headRadius + 0.3 * GallowsConst.bodyLengthFactor * bounds.height))
-        line.addLine(to: CGPoint(x: headCenter.x - GallowsConst.armLengthFactor * bounds.height,
-                                 y: headCenter.y + headRadius + 0.2 * GallowsConst.bodyLengthFactor * bounds.height))
+                              y: headCenter.y + headRadius + 0.3 * bodyLength))
+        line.addLine(to: CGPoint(x: headCenter.x - armLength,
+                                 y: headCenter.y + headRadius + 0.2 * bodyLength))
         UIColor.black.setStroke()
         line.lineWidth = GallowsConst.bodyLineWidth
         line.stroke()
@@ -90,9 +99,9 @@ class GallowsView: UIView {
     private func drawRightArm() {
         let line = UIBezierPath()
         line.move(to: CGPoint(x: headCenter.x,
-                              y: headCenter.y + headRadius + 0.3 * GallowsConst.bodyLengthFactor * bounds.height))
-        line.addLine(to: CGPoint(x: headCenter.x + GallowsConst.armLengthFactor * bounds.height,
-                                 y: headCenter.y + headRadius + 0.2 * GallowsConst.bodyLengthFactor * bounds.height))
+                              y: headCenter.y + headRadius + 0.3 * bodyLength))
+        line.addLine(to: CGPoint(x: headCenter.x + armLength,
+                                 y: headCenter.y + headRadius + 0.2 * bodyLength))
         UIColor.black.setStroke()
         line.lineWidth = GallowsConst.bodyLineWidth
         line.stroke()
@@ -101,9 +110,9 @@ class GallowsView: UIView {
     private func drawLeftLeg() {
         let line = UIBezierPath()
         line.move(to: CGPoint(x: headCenter.x,
-                              y: headCenter.y + headRadius + GallowsConst.bodyLengthFactor * bounds.height))
-        line.addLine(to: CGPoint(x: headCenter.x - 1.2 * GallowsConst.headRadiusFactor * bounds.width,
-                                 y: headCenter.y + headRadius + (GallowsConst.bodyLengthFactor + GallowsConst.legLengthFactor) * bounds.height))
+                              y: headCenter.y + headRadius + bodyLength))
+        line.addLine(to: CGPoint(x: headCenter.x - 1.2 * headRadius,
+                                 y: headCenter.y + headRadius + bodyLength + legLength))
         UIColor.black.setStroke()
         line.lineWidth = GallowsConst.bodyLineWidth
         line.stroke()
@@ -112,11 +121,48 @@ class GallowsView: UIView {
     private func drawRightLeg() {
         let line = UIBezierPath()
         line.move(to: CGPoint(x: headCenter.x,
-                              y: headCenter.y + headRadius + GallowsConst.bodyLengthFactor * bounds.height))
-        line.addLine(to: CGPoint(x: headCenter.x + 1.2 * GallowsConst.headRadiusFactor * bounds.width,
-                                 y: headCenter.y + headRadius + (GallowsConst.bodyLengthFactor + GallowsConst.legLengthFactor) * bounds.height))
+                              y: headCenter.y + headRadius + bodyLength))
+        line.addLine(to: CGPoint(x: headCenter.x + 1.2 * headRadius,
+                                 y: headCenter.y + headRadius + bodyLength + legLength))
         UIColor.black.setStroke()
         line.lineWidth = GallowsConst.bodyLineWidth
         line.stroke()
+    }
+    
+    lazy var eyeRadius: CGFloat = 0.2 * headRadius
+    
+    private func drawLeftEye() {
+        let eyeCenter = CGPoint(x: headCenter.x - 0.36 * headRadius,
+                                y: headCenter.y - 0.1 * headRadius)
+        let line = UIBezierPath()
+        line.move(to: CGPoint(x: eyeCenter.x - eyeRadius, y: eyeCenter.y - eyeRadius))
+        line.addLine(to: CGPoint(x: eyeCenter.x + eyeRadius, y: eyeCenter.y + eyeRadius))
+        line.move(to: CGPoint(x: eyeCenter.x + eyeRadius, y: eyeCenter.y - eyeRadius))
+        line.addLine(to: CGPoint(x: eyeCenter.x - eyeRadius, y: eyeCenter.y + eyeRadius))
+        UIColor.black.setStroke()
+        line.lineWidth = GallowsConst.faceLineWidth
+        line.stroke()
+    }
+    
+    private func drawRightEye() {
+        let eyeCenter = CGPoint(x: headCenter.x + 0.36 * headRadius,
+                                y: headCenter.y - 0.1 * headRadius)
+        let line = UIBezierPath()
+        line.move(to: CGPoint(x: eyeCenter.x - eyeRadius, y: eyeCenter.y - eyeRadius))
+        line.addLine(to: CGPoint(x: eyeCenter.x + eyeRadius, y: eyeCenter.y + eyeRadius))
+        line.move(to: CGPoint(x: eyeCenter.x + eyeRadius, y: eyeCenter.y - eyeRadius))
+        line.addLine(to: CGPoint(x: eyeCenter.x - eyeRadius, y: eyeCenter.y + eyeRadius))
+        UIColor.black.setStroke()
+        line.lineWidth = GallowsConst.faceLineWidth
+        line.stroke()
+    }
+    
+    private func drawMouth() {
+        let mouthCenter = CGPoint(x: headCenter.x,
+                                  y: headCenter.y + 0.7 * headRadius)
+        let circle = UIBezierPath(arcCenter: mouthCenter, radius: 0.3 * headRadius, startAngle: -.pi / 8, endAngle: -7 * .pi / 8, clockwise: false)
+        circle.lineWidth = GallowsConst.faceLineWidth
+        UIColor.black.setStroke()
+        circle.stroke()
     }
 }
