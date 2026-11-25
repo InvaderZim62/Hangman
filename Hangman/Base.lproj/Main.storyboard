@@ -17,7 +17,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LYH-tQ-Xrw" customClass="GallowsView" customModule="Hangman" customModuleProvider="target">
-                                <rect key="frame" x="16" y="47" width="358" height="358"/>
+                                <rect key="frame" x="16" y="59" width="358" height="358"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You got it!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-ue-NcW">
                                         <rect key="frame" x="109" y="285" width="180" height="48"/>
@@ -34,14 +34,14 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jld-n3-ELg" customClass="WordView" customModule="Hangman" customModuleProvider="target">
-                                <rect key="frame" x="16" y="413" width="358" height="70"/>
+                                <rect key="frame" x="16" y="425" width="358" height="70"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="70" id="pmQ-b9-fVd"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UPM-mm-CCc">
-                                <rect key="frame" x="16" y="491" width="358" height="269"/>
+                                <rect key="frame" x="16" y="505" width="358" height="255"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WMd-Qd-5nB">
@@ -69,10 +69,10 @@
                             <constraint firstItem="jld-n3-ELg" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="16" id="k91-o7-wee"/>
                             <constraint firstItem="UPM-mm-CCc" firstAttribute="left" secondItem="LYH-tQ-Xrw" secondAttribute="right" constant="16" id="kyx-vC-pMT"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jld-n3-ELg" secondAttribute="trailing" constant="16" id="qnA-Vd-mNs"/>
-                            <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="rib-hv-gdP"/>
+                            <constraint firstItem="LYH-tQ-Xrw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="12" id="rib-hv-gdP"/>
                             <constraint firstItem="WMd-Qd-5nB" firstAttribute="top" secondItem="UPM-mm-CCc" secondAttribute="bottom" constant="8" symbolic="YES" id="vy6-pc-3FP"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="UPM-mm-CCc" secondAttribute="trailing" constant="16" id="z8C-AO-pkA"/>
-                            <constraint firstItem="UPM-mm-CCc" firstAttribute="top" secondItem="jld-n3-ELg" secondAttribute="bottom" constant="8" symbolic="YES" id="zOf-Ct-xSY"/>
+                            <constraint firstItem="UPM-mm-CCc" firstAttribute="top" secondItem="jld-n3-ELg" secondAttribute="bottom" constant="10" id="zOf-Ct-xSY"/>
                         </constraints>
                         <variation key="default">
                             <mask key="constraints">
