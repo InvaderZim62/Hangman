@@ -4,6 +4,8 @@
 //
 //  Created by Phil Stern on 11/23/26.
 //
+//  This is the model (game logic).
+//
 
 import Foundation
 
@@ -19,24 +21,16 @@ struct Hangman {
     var numberOfWrongGuesses = 0
     var gameStatus = GameStatus.inProgress
     var missedLetterIndexes = [Int]()
+    
+    private var words = Words()  // read in all words during init
     private var hiddenWord = [Character]() {
         didSet {
             print(hiddenWord)
             exposedWord = Array(repeating: " ", count: hiddenWord.count)
         }
     }
-    private var words = Words()  // read in all words
     private var isGameWon: Bool {
         !exposedWord.contains(" ")
-    }
-    
-    mutating func reset() {
-        hiddenWord.removeAll()
-        exposedWord.removeAll()
-        missedLetterIndexes.removeAll()
-        numberOfWrongGuesses = 0
-        gameStatus = .inProgress
-        setHiddenWord(to: words.random(length: Constant.numberOfLetters) ?? "ERROR")
     }
     
     mutating func guessLetter(_ letter: Character) {
@@ -56,6 +50,15 @@ struct Hangman {
         }
     }
     
+    mutating func reset() {
+        hiddenWord.removeAll()
+        exposedWord.removeAll()
+        missedLetterIndexes.removeAll()
+        numberOfWrongGuesses = 0
+        gameStatus = .inProgress
+        setHiddenWord(to: words.random(length: Constant.numberOfLetters) ?? "ERROR")
+    }
+
     private mutating func setHiddenWord(to word: String) {
         hiddenWord = Array(word)
     }

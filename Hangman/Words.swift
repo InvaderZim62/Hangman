@@ -4,12 +4,16 @@
 //
 //  Created by Phil Stern on 8/26/26.
 //
-//  Obtained 2118 common words from:
-//  https://web.stanford.edu/class/cs193p/common.words
+//  Obtained common words from: https://web.stanford.edu/class/cs193p/common.words
+//  Contains 2118 words, made up of...
+//    175 3-letter words
+//    537 4-letter words
+//    689 5-letter words
+//    717 6-letter words
 //
 //  Added double-quotes around words and comma at end:
 //    open terminal window
-//    sed -E 's/[^[:space:]]+/"&",/g' input.txt > output.txt
+//    enter: sed -E 's/[^[:space:]]+/"&",/g' input.txt > output.txt
 //
 
 import UIKit
