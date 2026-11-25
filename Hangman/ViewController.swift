@@ -26,13 +26,14 @@ class ViewController: UIViewController {
         didSet {
             switch gameStatus {
             case .won:
-                messageLabel.text = "You won!"
+                messageLabel.text = "You got it!"
                 playAgainButton.isHidden = false
             case .lost:
-                messageLabel.text = "You lost!"
+                messageLabel.text = "Try again!"
                 playAgainButton.isHidden = false
-            default:  // inProgress
+            case .inProgress:
                 messageLabel.text = ""
+                playAgainButton.isHidden = true
             }
         }
     }
@@ -47,8 +48,7 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        playAgainButton.isHidden = true
-        createButtons()
+        createKeyboardButtons()
     }
     
     override func viewDidLayoutSubviews() {
@@ -62,17 +62,17 @@ class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         hangman.reset()
-        messageLabel.text = ""
         updateViewFromModel()
     }
     
     private func updateViewFromModel() {
         gameStatus = hangman.gameStatus
-        wordView.word = hangman.exposedWord
+        wordView.characters = hangman.exposedWord
+        wordView.missedLetterIndexes = hangman.missedLetterIndexes
         gallowsView.numberOfBodyParts = hangman.numberOfWrongGuesses
     }
 
-    private func createButtons() {
+    private func createKeyboardButtons() {
         for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
             let button = UIButton()
             button.setTitle(String(letter), for: .normal)
@@ -100,11 +100,11 @@ class ViewController: UIViewController {
         }
     }
     
-    @objc private func buttonTapped(_ sender: UIButton) {
+    @objc private func buttonTapped(_ button: UIButton) {
         guard gameStatus == .inProgress else { return }
-        sender.backgroundColor = Constant.buttonUsedColor
-        sender.isEnabled = false
-        hangman.guessLetter(Character(sender.titleLabel!.text!))
+        button.backgroundColor = Constant.buttonUsedColor
+        button.isEnabled = false
+        hangman.guessLetter(Character(button.titleLabel!.text!))
         updateViewFromModel()
     }
     
@@ -112,8 +112,6 @@ class ViewController: UIViewController {
         hangman.reset()
         buttons.forEach { $0.backgroundColor = Constant.buttonUnusedColor }
         buttons.forEach { $0.isEnabled = true }
-        gameStatus = .inProgress
-        playAgainButton.isHidden = true
         updateViewFromModel()
     }
 }
