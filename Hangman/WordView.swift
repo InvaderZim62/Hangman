@@ -9,9 +9,9 @@ import UIKit
 
 class WordView: UIView {
     
-    var characters = [Character]() {
+    var letters = [Character]() {
         didSet {
-            if characters.count != oldValue.count {
+            if letters.count != oldValue.count {
                 createLabels()
             }
             updateLabels()
@@ -41,7 +41,7 @@ class WordView: UIView {
     private func createLabels() {
         labels.forEach { $0.removeFromSuperview() }
         labels.removeAll()
-        for _ in 0..<characters.count {
+        for _ in 0..<letters.count {
             let label = UILabel()
             labels.append(label)
             addSubview(label)
@@ -50,10 +50,10 @@ class WordView: UIView {
     
     // put letters (or spaces) into labels, and set their positions
     private func updateLabels() {
-        let letterWidth = bounds.width / CGFloat(characters.count)
+        let letterWidth = bounds.width / CGFloat(letters.count)
         let fontSize = min(letterWidth, 0.8 * bounds.height)
         for (index, label) in labels.enumerated() {
-            let letter = characters[index]
+            let letter = letters[index]
             label.text = String(letter)
             label.textAlignment = .center
             label.font = UIFont.systemFont(ofSize: fontSize)

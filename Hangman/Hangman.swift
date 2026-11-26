@@ -17,13 +17,13 @@ enum GameStatus {
 
 struct Hangman {
     
-    var exposedWord = [Character]()
+    var exposedWord = [Character]()  // letters and spaces
     var numberOfWrongGuesses = 0
     var gameStatus = GameStatus.inProgress
     var missedLetterIndexes = [Int]()
 
     // settings
-    var numberOfLetters = 6  // ViewController calls reset, if settings change
+    var numberOfLetters = 6  // note: ViewController calls hangman.reset, if settings change
     var maxNumberOfBodyParts = 6
 
     private var words = Words()  // read in all words during init

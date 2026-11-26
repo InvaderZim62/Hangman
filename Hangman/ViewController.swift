@@ -78,7 +78,7 @@ class ViewController: UIViewController {
     
     private func updateViewFromModel() {
         gameStatus = hangman.gameStatus
-        wordView.characters = hangman.exposedWord
+        wordView.letters = hangman.exposedWord
         wordView.missedLetterIndexes = hangman.missedLetterIndexes
         gallowsView.numberOfBodyParts = hangman.numberOfWrongGuesses
         gallowsView.maxNumberOfBodyParts = hangman.maxNumberOfBodyParts
