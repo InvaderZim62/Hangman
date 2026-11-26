@@ -59,6 +59,7 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        getUserDefaults()
         createKeyboardButtons()
     }
     
@@ -74,6 +75,20 @@ class ViewController: UIViewController {
         super.viewDidAppear(animated)
         hangman.reset()
         updateViewFromModel()
+    }
+    
+    private func getUserDefaults() {
+        let defaults = UserDefaults.standard
+        if defaults.object(forKey: "numberOfLetters") != nil {
+            hangman.numberOfLetters = defaults.integer(forKey: "numberOfLetters")
+            hangman.maxNumberOfBodyParts = defaults.integer(forKey: "maxNumberOfBodyParts")
+        }
+    }
+    
+    private func saveUserDefaults() {
+        let defaults = UserDefaults.standard
+        defaults.set(hangman.numberOfLetters, forKey: "numberOfLetters")
+        defaults.set(hangman.maxNumberOfBodyParts, forKey: "maxNumberOfBodyParts")
     }
     
     private func updateViewFromModel() {
@@ -142,6 +157,7 @@ class ViewController: UIViewController {
                 svc.updateSettings = { [weak self] in
                     self?.hangman.numberOfLetters = svc.wordSize
                     self?.hangman.maxNumberOfBodyParts = svc.numberOfGuesses
+                    self?.saveUserDefaults()
                     self?.reset()
                 }
             }
