@@ -25,6 +25,10 @@ struct Hangman {
     // settings
     var numberOfLetters = 6  // note: ViewController calls hangman.reset, if settings change
     var maxNumberOfBodyParts = 6
+    
+    var guessesRemaining: Int {
+        maxNumberOfBodyParts - numberOfWrongGuesses
+    }
 
     private var words = Words()  // read in all words during init
     private var hiddenWord = [Character]() {

@@ -52,6 +52,7 @@ class ViewController: UIViewController {
     @IBOutlet weak var gallowsView: GallowsView!
     @IBOutlet weak var wordView: WordView!
     @IBOutlet weak var keyboardView: UIView!
+    @IBOutlet weak var guessesRemainingLabel: UILabel!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var playAgainButton: UIButton!
     
@@ -92,6 +93,7 @@ class ViewController: UIViewController {
     }
     
     private func updateViewFromModel() {
+        guessesRemainingLabel.text = "\(hangman.guessesRemaining)"
         gameStatus = hangman.gameStatus
         wordView.letters = hangman.exposedWord
         wordView.missedLetterIndexes = hangman.missedLetterIndexes
