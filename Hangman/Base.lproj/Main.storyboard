@@ -37,6 +37,7 @@
                                     <constraint firstAttribute="trailing" secondItem="jGz-eD-K6A" secondAttribute="trailing" constant="80" id="3ge-tP-BuV"/>
                                     <constraint firstAttribute="width" secondItem="LYH-tQ-Xrw" secondAttribute="height" multiplier="1:1" id="5Fh-vn-oY1"/>
                                     <constraint firstItem="ohr-ue-NcW" firstAttribute="centerX" secondItem="LYH-tQ-Xrw" secondAttribute="centerX" constant="20" id="KSw-HL-Teo"/>
+                                    <constraint firstItem="jGz-eD-K6A" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="LYH-tQ-Xrw" secondAttribute="leading" id="rkI-Jz-EzG"/>
                                     <constraint firstItem="jGz-eD-K6A" firstAttribute="top" secondItem="LYH-tQ-Xrw" secondAttribute="top" constant="20" id="t3K-5O-5t7"/>
                                     <constraint firstAttribute="bottom" secondItem="ohr-ue-NcW" secondAttribute="bottom" constant="30" id="vQw-5q-iaj"/>
                                 </constraints>
