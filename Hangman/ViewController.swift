@@ -93,7 +93,7 @@ class ViewController: UIViewController {
     }
     
     private func updateViewFromModel() {
-        guessesRemainingLabel.text = "\(hangman.guessesRemaining)"
+        guessesRemainingLabel.text = "\(hangman.guessesRemaining) Left"
         gameStatus = hangman.gameStatus
         wordView.letters = hangman.exposedWord
         wordView.missedLetterIndexes = hangman.missedLetterIndexes
